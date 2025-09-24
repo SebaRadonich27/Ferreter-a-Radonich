@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ferretería Radonich - Examen de Título</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">
+                <h1>Ferretería Radonich</h1>
+            </div>
+            
+            <button class="hamburger-menu" id="hamburger-menu" aria-label="Activar menú">&#9776;</button>
+
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#informacion">Información</a></li>
+                <li><a href="#catalogo">Catálogo</a></li>
+                <li><a href="#" onclick="openModal('cartModal')">🛒 Carrito (<span id="cart-count">0</span>)</a></li>
+                <li id="admin-link" style="display:none;"><a href="#" onclick="openModal('adminModal')">⚙️ Admin</a></li>
+                <li><button id="theme-toggle" onclick="toggleTheme()">☀️</button></li>
+                <li class="auth-links-mobile" style="display:none;">
+                    <div style="display: flex; flex-direction: column; gap: 10px; align-items: center; padding: 0 1rem;">
+                        <button id="btn-login-mobile" onclick="openModal('loginModal')">Iniciar Sesión</button>
+                        <button id="btn-register-mobile" onclick="openModal('registerModal')">Registrarse</button>
+                    </div>
+                </li>
+            </ul>
+            
+            <div id="auth-links">
+                <button id="btn-login" onclick="openModal('loginModal')">Iniciar Sesión</button>
+                <button id="btn-register" onclick="openModal('registerModal')">Registrarse</button>
+            </div>
+
+            <span id="user-info" style="display:none; color: white; align-items: center; gap: 10px;">Hola, <span id="username-display"></span>! <button onclick="logout()">Salir</button></span>
+        </nav>
+    </header>
+
+    <div id="hero">
+        <div class="hero-content">
+            <h2>Herramientas de Calidad, Compra o Arriendo al Mejor Precio</h2>
+            <p>La solución perfecta para tus proyectos. Modernidad y confianza en cada transacción.</p>
+            <a href="https://wa.me/56996125283" target="_blank" class="cta-whatsapp">
+                📞 Pedir por WhatsApp (+56 9 9612 5283)
+            </a>
+        </div>
+    </div>
+
+    <main>
+        <section id="informacion">
+            <h2>Información de Ferretería Radonich</h2>
+            <p><strong>Horario de Atención:</strong> Lunes a Viernes de 9:00 a 18:00 hrs. Sábados de 9:00 a 14:00 hrs.</p>
+            <p><strong>Correo:</strong> sebastianradonich@gmail.com</p>
+            <p><strong>Teléfono:</strong> +56 9 9612 5283</p>
+            <p><strong>Dirección:</strong> Avenida Arturo Prat 66, Coltauco</p>
+        </section>
+
+        <section id="catalogo">
+            <h2>Catálogo de Herramientas</h2>
+            
+            <div id="catalogo-controles" style="margin-bottom: 30px; display: flex; flex-wrap: wrap; gap: 15px; align-items: center; justify-content: space-between;">
+                <input type="text" id="search-input" onkeyup="renderTools()" placeholder="Buscar herramienta por nombre o descripción..." style="flex-grow: 1; min-width: 250px; padding: 10px; border-radius: 8px; border: 1px solid #ccc; background-color: var(--card-background-light); color: var(--text-color-light);">
+                
+                <div id="filter-buttons" style="display: flex; gap: 10px;">
+                    <button onclick="filterByType('all')" class="filter-btn active" data-filter="all">Todas</button>
+                    <button onclick="filterByType('buy')" class="filter-btn" data-filter="buy">Solo Venta 💰</button>
+                    <button onclick="filterByType('rent')" class="filter-btn" data-filter="rent">Solo Arriendo 📅</button>
+                </div>
+            </div>
+            <div id="category-filters" style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 30px;">
+                </div>
+            <div id="catalogo-herramientas">
+            </div>
+        </section>
+
+        <section id="user-history-section" style="display:none;">
+            <h2>Mi Historial de Transacciones</h2>
+            <ul id="user-transactions">
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        &copy; 2025 Ferretería Radonich. Diseño Moderno con HTML, CSS y JS Puro.
+    </footer>
+
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            <h2>Iniciar Sesión</h2>
+            <input type="text" id="login-email" placeholder="Correo Electrónico">
+            <input type="password" id="login-password" placeholder="Contraseña">
+            <button onclick="loginUser()">Entrar</button>
+            <p id="login-error" style="color:var(--primary-color); text-align:center; margin-top:10px;"></p>
+        </div>
+    </div>
+
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('registerModal')">&times;</span>
+            <h2>Registrarse</h2>
+            <input type="text" id="register-name" placeholder="Nombre de Usuario">
+            <input type="text" id="register-email" placeholder="Correo Electrónico">
+            <input type="password" id="register-password" placeholder="Contraseña">
+            <button onclick="registerUser()">Crear Cuenta</button>
+            <p id="register-error" style="color:var(--primary-color); text-align:center; margin-top:10px;"></p>
+        </div>
+    </div>
+    
+    <div id="quantityModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('quantityModal')">&times;</span>
+            <h2>Comprar <span id="quantity-tool-name"></span></h2>
+            
+            <label for="buy-quantity">Cantidad a Comprar:</label>
+            <input type="number" id="buy-quantity" value="1" min="1" onchange="updateQuantityWarning()">
+            
+            <p style="margin-top: 10px; font-weight: 600;">Stock disponible: <span id="available-stock-qty"></span></p>
+            <p id="quantity-warning" style="color:var(--primary-color); margin-top: 10px;"></p>
+
+            <button id="btn-add-to-cart-qty" onclick="addToCartFromQuantityModal()">Añadir al Carrito</button>
+        </div>
+    </div>
+
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('cartModal')">&times;</span>
+            <h2>🛒 Carrito de Compras/Arriendos</h2>
+            <ul id="cart-items" style="list-style: none; padding: 0;"></ul>
+            <h3 style="margin-top: 20px;">Total: $<span id="cart-total">0</span></h3>
+            <button onclick="openModal('checkoutModal')" id="btn-checkout">Proceder al Pago Simulado</button>
+        </div>
+    </div>
+
+    <div id="checkoutModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('checkoutModal')">&times;</span>
+            <h2>💳 Pago Simulado</h2>
+            <p>Detalle de tu orden:</p>
+            <ul id="checkout-items-summary" style="list-style: none; padding: 0; margin-bottom: 20px;"></ul>
+            <h3>Monto a Pagar: $<span id="checkout-total">0</span></h3>
+
+            <div id="pago-simulado">
+                <h4>Información de Pago (Ficticia)</h4>
+                <input type="text" placeholder="Nombre en la Tarjeta" required>
+                <input type="text" placeholder="Número de Tarjeta (Ficticio)" required maxlength="16">
+                <div style="display: flex; gap: 10px;">
+                    <input type="text" placeholder="MM/AA" required maxlength="5" style="flex: 1;">
+                    <input type="text" placeholder="CVV" required maxlength="3" style="flex: 1;">
+                </div>
+            </div>
+
+            <button onclick="completeTransaction()">Finalizar Transacción</button>
+        </div>
+    </div>
+
+    <div id="rentalModal" class="modal">
+        <div class="modal-content" style="max-width: 800px;">
+            <span class="close" onclick="closeModal('rentalModal')">&times;</span>
+            <h2>📅 Arriendo de <span id="rental-tool-name"></span></h2>
+            <p>Precio por día: $<span id="rental-tool-price"></span>. Selecciona un rango de fechas:</p>
+
+            <div class="calendar-container">
+                <div class="calendar-header">
+                    <button id="prev-month-btn">&lt;</button>
+                    <h3 id="calendar-month-year"></h3>
+                    <button id="next-month-btn">&gt;</button>
+                </div>
+                <div class="calendar-grid" id="calendar-days-header"></div>
+                <div class="calendar-grid" id="calendar-body"></div>
+            </div>
+            
+            <div id="rental-summary">
+                <p><strong>Fecha de Inicio:</strong> <span id="start-date-display">-</span></p>
+                <p><strong>Fecha de Fin:</strong> <span id="end-date-display">-</span></p>
+                <p><strong>Total de Días:</strong> <span id="total-days-display">0</span></p>
+                <p style="font-weight: bold; margin-top: 10px;">Subtotal Arriendo: $<span id="rental-subtotal">0</span></p>
+            </div>
+            
+            <div style="background-color: #e9ecef; color: #495057; border-left: 5px solid var(--primary-color); padding: 15px; border-radius: 5px; margin: 20px 0;">
+                <h4 style="color: var(--primary-color);">📄 Aviso Importante: Contrato de Arriendo</h4>
+                <p>Al continuar, usted acepta que para retirar esta herramienta deberá <strong>firmar un contrato de arriendo</strong> directamente en nuestro local.</p>
+            </div>
+
+            <div style="margin-bottom: 20px; text-align: center;">
+                <input type="checkbox" id="rental-contract-agree" onchange="toggleRentalButton()">
+                <label for="rental-contract-agree">He leído y acepto que deberé firmar un contrato.</label>
+            </div>
+            
+            <button id="btn-add-to-cart-rental" onclick="addToCartFromRentalModal()">Añadir al Carrito</button>
+        </div>
+    </div>
+
+    <div id="adminModal" class="modal">
+        <div class="modal-content" style="max-width: 900px;">
+            <span class="close" onclick="closeModal('adminModal')">&times;</span>
+            <h2>⚙️ Panel de Administración</h2>
+
+            <div class="tabs" style="display: flex; gap: 10px; margin-bottom: 20px;">
+                <button onclick="showAdminTab('manage-tools')" style="width: auto;">Gestión de Herramientas</button>
+                <button onclick="showAdminTab('view-users')" style="width: auto;">Usuarios Registrados</button>
+                <button onclick="showAdminTab('view-transactions')" style="width: auto;">Transacciones</button>
+            </div>
+            
+            <div id="admin-manage-tools" class="admin-tab-content">
+                <h3>Agregar/Editar Herramienta</h3>
+                <form id="tool-form">
+                    <input type="hidden" id="tool-id">
+                    <input type="text" id="tool-name" placeholder="Nombre de la Herramienta" required>
+                    <textarea id="tool-description" placeholder="Descripción" required></textarea>
+                    
+                    <input type="url" id="tool-image" placeholder="URL Imagen" required oninput="previewImage()">
+                    <div style="margin-bottom: 15px; border: 1px solid #ddd; padding: 5px; border-radius: 6px; background-color: var(--background-light);">
+                        <p style="font-size: 0.9rem; margin-bottom: 5px; color: var(--primary-color);">Previsualización:</p>
+                        <img id="image-preview" src="" alt="Previsualización de la herramienta" style="max-width: 100%; height: auto; display: block; max-height: 150px; object-fit: contain; margin: 0 auto;">
+                    </div>
+                    <input type="number" id="tool-price" placeholder="Precio de Venta" required min="1">
+                    
+                    <div style="display: flex; align-items: center; gap: 10px; margin: 15px 0; background-color: var(--background-light); padding: 10px; border-radius: 6px;">
+                        <input type="checkbox" id="tool-on-offer" onchange="toggleOfferPriceInput()" style="width: auto;">
+                        <label for="tool-on-offer" style="margin: 0;">¿Está en oferta?</label>
+                    </div>
+                    <div id="offer-price-container" style="display: none;">
+                        <input type="number" id="tool-offer-price" placeholder="Precio de Oferta" min="1">
+                    </div>
+
+                    <input type="number" id="tool-rental-price" placeholder="Precio de Arriendo por Día (0 si no arrienda)">
+                    <input type="number" id="tool-stock" placeholder="Stock" required min="0">
+
+                    <select id="tool-category" required>
+                        <option value="" disabled selected>-- Selecciona una Categoría --</option>
+                        <option value="Herramientas Eléctricas">Herramientas Eléctricas</option>
+                        <option value="Herramientas Manuales">Herramientas Manuales</option>
+                        <option value="Jardinería">Jardinería</option>
+                        <option value="Maquinaria">Maquinaria</option>
+                        <option value="Seguridad">Seguridad</option>
+                    </select>
+
+                    <select id="tool-type">
+                        <option value="both">Comprar y Arrendar</option>
+                        <option value="buy">Solo Comprar</option>
+                        <option value="rent">Solo Arrendar</option>
+                    </select>
+                    <button type="submit">Guardar Herramienta</button>
+                </form>
+
+                <h3 style="margin-top:20px;">Catálogo Actual</h3>
+                <ul id="admin-tools-list" style="list-style: none; padding: 0;"></ul>
+            </div>
+
+            <div id="admin-view-users" class="admin-tab-content" style="display:none;">
+                <h3>Usuarios Registrados</h3>
+                <ul id="admin-users-list" style="list-style: none; padding: 0;"></ul>
+            </div>
+
+            <div id="admin-view-transactions" class="admin-tab-content" style="display:none;">
+                <h3>Historial de Transacciones</h3>
+                <ul id="admin-transactions-list" style="list-style: none; padding: 0;"></ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="transactionSuccessModal" class="modal">
+        <div class="modal-content" style="text-align: center;">
+            <span class="close" onclick="closeModal('transactionSuccessModal')">&times;</span>
+            <h2>✅ ¡Transacción Exitosa!</h2>
+            <p>Gracias por tu compra/arriendo.</p>
+            <p>Para retirar tu(s) producto(s) en el local, por favor presenta el siguiente código:</p>
+            <div style="background-color: var(--background-light); border: 2px dashed var(--primary-color); padding: 20px; margin: 20px auto; max-width: 300px; border-radius: 10px;">
+                <h3 style="font-size: 2rem; letter-spacing: 4px; color: var(--primary-color);" id="pickup-code-display"></h3>
+            </div>
+            <p><small>Este código también quedará guardado en tu historial de transacciones.</small></p>
+            <button onclick="closeModal('transactionSuccessModal')" style="width: auto; padding: 10px 30px;">Entendido</button>
+        </div>
+    </div>
+    
+    <div id="ofertasModal" class="modal">
+        <div class="modal-content" style="max-width: 800px;">
+            <span class="close" onclick="closeModal('ofertasModal')">&times;</span>
+            <h2>🔥 ¡Ofertas de la Semana! 🔥</h2>
+            <p>¡Aprovecha estos descuentos especiales por tiempo limitado!</p>
+            <div id="ofertas-modal-body" style="margin-top: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                </div>
+            <button onclick="closeModal('ofertasModal')" style="width: auto; padding: 10px 30px; margin-top: 20px;">Ver Catálogo Completo</button>
+        </div>
+    </div>
+
+    <div id="notifications-area"></div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,595 @@
+/* --- ESTILOS CSS --- */
+:root {
+    /* Colores Base - Modo Claro */
+    --primary-color: #007bff; /* Azul vibrante */
+    --secondary-color: #28a745; /* Verde moderno */
+    --background-light: #f8f9fa; /* Fondo muy claro */
+    --card-background-light: #ffffff;
+    --text-color-light: #212529;
+    --shadow-color: rgba(0, 0, 0, 0.1);
+    --header-bg: #343a40; /* Gris oscuro para header */
+}
+
+[data-theme="dark"] {
+    /* Colores Base - Modo Oscuro */
+    --primary-color: #5bc0de; /* Celeste */
+    --secondary-color: #ffc107; /* Amarillo */
+    --background-light: #2c3e50; /* Fondo azul oscuro */
+    --card-background-light: #34495e; /* Tarjeta oscura */
+    --text-color-light: #ecf0f1; /* Texto claro */
+    --shadow-color: rgba(0, 0, 0, 0.4);
+    --header-bg: #212529; /* Negro para header */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif; /* Fuente moderna */
+}
+
+body {
+    background-color: var(--background-light);
+    color: var(--text-color-light);
+    line-height: 1.6;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* Fuentes Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+/* --- HEADER Y NAVEGACIÓN --- */
+header {
+    background: var(--header-bg);
+    color: white;
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 5px var(--shadow-color);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo h1 {
+    color: var(--primary-color);
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-links li a, #auth-links button, #user-info button, .auth-links-mobile button {
+    color: white;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    display: block;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    border-radius: 5px;
+    transition: background-color 0.3s, color 0.3s;
+    width: 100%; /* Para botones en móvil */
+    text-align: center;
+}
+
+.nav-links li a:hover, #auth-links button:hover, #user-info button:hover, .auth-links-mobile button:hover {
+    background-color: var(--primary-color);
+    color: var(--header-bg);
+}
+
+#auth-links {
+    display: flex;
+    gap: 10px;
+}
+
+/* Botón de Modo Oscuro */
+#theme-toggle {
+    padding: 8px;
+    background: #495057;
+    border-radius: 50%;
+    color: white;
+    line-height: 1;
+}
+#theme-toggle:hover {
+    background: var(--primary-color);
+}
+
+/* Microinteracción de Carrito */
+@keyframes cart-pop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.3); background-color: var(--secondary-color); color: var(--header-bg); }
+    100% { transform: scale(1); }
+}
+
+#cart-count {
+    display: inline-block;
+    transition: transform 0.2s;
+    border-radius: 5px;
+    padding: 2px 5px;
+}
+
+.cart-pop-effect {
+    animation: cart-pop 0.4s ease-in-out;
+}
+
+
+.cta-whatsapp {
+    background-color: #25D366; /* WhatsApp Green */
+    color: white;
+    padding: 10px 15px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.cta-whatsapp:hover {
+    background-color: #128C7E;
+}
+
+/* --- HERO SECTION --- */
+#hero {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://s3.us-east-2.amazonaws.com/img2.eltipografo.cl/media/2020/12/coltauco1-scaled.jpg'); 
+    background-size: cover;
+    background-position: center;
+    height: 70vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    position: relative;
+}
+
+.hero-content {
+    z-index: 1;
+    padding: 20px;
+    max-width: 800px;
+}
+
+.hero-content h2 {
+    font-size: 3.5rem;
+    margin-bottom: 15px;
+    color: white;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.hero-content p {
+    font-size: 1.3rem;
+    margin-bottom: 30px;
+}
+
+/* --- MAIN CONTENT & SECTIONS --- */
+main {
+    width: 90%;
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 20px 0;
+}
+
+section {
+    padding: 40px 0;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--shadow-color);
+}
+
+h2 {
+    color: var(--primary-color);
+    font-size: 2rem;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+/* --- FILTROS --- */
+.filter-btn {
+    padding: 10px 15px;
+    border: 2px solid var(--primary-color);
+    border-radius: 8px;
+    background-color: transparent;
+    color: var(--primary-color);
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s, color 0.3s;
+}
+.filter-btn.active, .filter-btn:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+
+/* --- CATALOGO --- */
+#catalogo-herramientas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.herramienta-card {
+    background: var(--card-background-light);
+    border-radius: 12px;
+    box-shadow: 0 8px 16px var(--shadow-color);
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid rgba(100, 100, 100, 0.1);
+    position: relative; /* Necesario para el badge */
+}
+
+.herramienta-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+}
+
+.offer-badge {
+    position: absolute;
+    top: 15px;
+    left: -10px;
+    background-color: #dc3545; /* Rojo de oferta */
+    color: white;
+    padding: 5px 15px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    border-radius: 3px;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+    transform: rotate(-5deg);
+    z-index: 3;
+}
+.original-price {
+    text-decoration: line-through;
+    opacity: 0.6;
+    margin-right: 10px;
+}
+
+.herramienta-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 20px;
+}
+
+.card-content h3 {
+    color: var(--primary-color);
+    margin-bottom: 8px;
+    font-size: 1.4rem;
+}
+
+.card-content p {
+    font-size: 0.95rem;
+    color: var(--text-color-light);
+    opacity: 0.8;
+    margin-bottom: 15px;
+}
+
+.price-stock {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.stock-indicator {
+    padding: 3px 8px;
+    border-radius: 5px;
+    font-size: 0.9rem;
+}
+.stock-indicator.in-stock { background-color: #d4edda; color: #155724; }
+.stock-indicator.no-stock { background-color: #f8d7da; color: #721c24; }
+
+.actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.actions button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: background-color 0.3s, transform 0.1s;
+    text-transform: uppercase;
+}
+
+.btn-comprar {
+    background-color: var(--primary-color);
+    color: white;
+}
+.btn-comprar:hover { background-color: #0056b3; transform: scale(1.01); }
+
+.btn-arrendar {
+    background-color: var(--secondary-color);
+    color: white;
+}
+.btn-arrendar:hover { background-color: #1e7e34; transform: scale(1.01); }
+
+.btn-disabled {
+    background-color: #ccc;
+    color: #666;
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
+/* --- ESTILOS PARA PRODUCTO AGOTADO --- */
+.card-image-container {
+    position: relative;
+}
+
+.agotado-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(255, 255, 255, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2;
+}
+
+[data-theme="dark"] .agotado-overlay {
+    background-color: rgba(44, 62, 80, 0.7);
+}
+
+.agotado-texto {
+    color: #dc3545;
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    border: 4px solid #dc3545;
+    padding: 10px 20px;
+    border-radius: 10px;
+    transform: rotate(-10deg);
+    opacity: 1;
+}
+
+/* Input de Cantidad */
+.quantity-input {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    text-align: center;
+}
+
+/* --- MODALES --- */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.6);
+    overflow: auto;
+    padding-top: 60px;
+}
+
+.modal-content {
+    background-color: var(--card-background-light);
+    margin: 5% auto;
+    padding: 30px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 650px;
+    position: relative;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    color: var(--text-color-light);
+    transition: background-color 0.3s;
+}
+
+.close {
+    color: var(--primary-color);
+    float: right;
+    font-size: 30px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Estilos de input y botón en modales */
+.modal-content input:not([type="checkbox"]), .modal-content textarea, .modal-content select {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 15px 0;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    box-sizing: border-box;
+    background-color: var(--background-light);
+    color: var(--text-color-light);
+}
+
+.modal-content button[type="submit"], .modal-content button:not(.close):not(.remove-btn) {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 14px 20px;
+    margin: 8px 0;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+/* Carrtio */
+.cart-item {
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(100, 100, 100, 0.2);
+}
+.remove-btn {
+    background-color: #dc3545 !important;
+    width: auto !important;
+    padding: 5px 10px !important;
+    margin: 0 !important;
+    float: right;
+}
+
+/* --- ESTILOS DEL CALENDARIO --- */
+.calendar-container {
+    margin-top: 20px;
+}
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+.calendar-header button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+}
+#calendar-month-year {
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+    text-align: center;
+}
+.calendar-day, .day-name {
+    padding: 10px;
+    border-radius: 5px;
+}
+.day-name {
+    font-weight: bold;
+}
+.calendar-day {
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.calendar-day:not(.empty):not(.disabled):hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+.calendar-day.disabled {
+    color: #ccc;
+    cursor: not-allowed;
+    text-decoration: line-through;
+}
+.calendar-day.start-date, .calendar-day.end-date {
+    background-color: var(--secondary-color);
+    color: white;
+}
+.calendar-day.in-range {
+    background-color: #d4edda;
+    color: #155724;
+}
+[data-theme="dark"] .calendar-day.in-range {
+    background-color: #3e8e41;
+    color: white;
+}
+#rental-summary {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: var(--background-light);
+    border-radius: 8px;
+}
+
+/* --- NOTIFICACIONES --- */
+#notifications-area {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 3000;
+    max-width: 350px;
+}
+.notification {
+    background-color: #4CAF50; 
+    color: white;
+    padding: 15px;
+    margin-top: 10px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    opacity: 0;
+    transition: opacity 0.5s, transform 0.5s;
+    transform: translateX(100%);
+    border-left: 5px solid white;
+}
+.notification.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* --- FOOTER --- */
+footer {
+    background: var(--header-bg);
+    color: white;
+    text-align: center;
+    padding: 30px 0;
+    margin-top: 40px;
+    box-shadow: 0 -2px 5px var(--shadow-color);
+}
+
+/* --- ESTILOS PARA MENÚ HAMBURGUESA --- */
+.hamburger-menu {
+    display: none; /* Oculto en escritorio */
+    background: none;
+    border: none;
+    color: white;
+    font-size: 2rem;
+    cursor: pointer;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    #auth-links {
+        display: none; /* Ocultamos los botones de login/registro originales en el layout principal */
+    }
+    .nav-links {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 70px; /* Ajusta según la altura de tu header */
+        left: 0;
+        width: 100%;
+        background-color: var(--header-bg);
+        transform: translateY(-120%);
+        transition: transform 0.3s ease-in-out;
+        z-index: 999;
+        padding-bottom: 10px;
+    }
+    .nav-links.show {
+        transform: translateY(0);
+    }
+    .hamburger-menu {
+        display: block; /* Hacemos visible el botón de hamburguesa */
+    }
+    .nav-links li {
+        width: 100%;
+        text-align: center;
+    }
+    .hero-content h2 { font-size: 2.5rem; }
+    .modal-content { margin: 10% auto; }
+    .cta-whatsapp { display: none; }
+    #catalogo-controles { flex-direction: column; align-items: stretch; }
+    #filter-buttons { width: 100%; justify-content: space-around; }
+    .filter-btn { flex: 1; }
+}
